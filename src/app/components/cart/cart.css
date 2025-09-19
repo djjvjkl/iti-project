@@ -1,0 +1,130 @@
+.shopping-cart {
+  padding: 2rem;
+  border: 1px solid #ccc;
+  margin: 3rem 0;
+}
+
+.shopping-cart h1 {
+  font-size: 35px;
+  color: #950b0b;
+  margin-bottom: 1rem;
+}
+
+/* Header */
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: .5rem 0 1rem 0;
+}
+
+.cart-header p strong {
+  color: #950b0b;
+}
+
+.cart-header button {
+  background: #e5e5e5;
+  color: #950b0b;
+  padding: .5rem 1rem;
+  border: none;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.cart-header button:hover {
+  background: #9ca3af;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  padding: 1rem;
+}
+
+tbody tr:nth-child(odd) {
+  background: #fff;
+}
+tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+tbody td {
+  text-align: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody img {
+  width: 80px;
+  height: 80px;
+  border-radius: .5rem;
+  object-fit: cover;
+}
+
+/* Quantity box */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.quantity-box button {
+  background: black;
+  color: white;
+  padding: .4rem .6rem;
+  border: none;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.quantity-box input {
+  width: 70%;
+  text-align: center;
+  padding: .4rem .6rem;
+  border: 1px solid #ccc;
+  border-radius: .4rem;
+  outline: none;
+}
+
+/* Delete button */
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: .5rem .8rem;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+/* Total row */
+.total-cell {
+  text-align: right;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Order button */
+.order-btn {
+  background: #16a34a;
+  color: white;
+  font-size: 14px;
+  border: none;
+  padding: .4rem .8rem;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+/* Success alert */
+.alert {
+  background: #bbf7d0;
+  color: #374151;
+  padding: 1rem;
+  border-radius: .4rem;
+  margin-top: 1rem;
+}

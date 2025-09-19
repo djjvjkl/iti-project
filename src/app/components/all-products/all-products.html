@@ -1,0 +1,15 @@
+<section>
+  <div class="select-container">
+    <app-select [data]="categories" [title]="'Categories'" (itemEvent)="filterCategories($event)"></app-select>
+  </div>
+  <div class="products">
+    @if (!loading) {
+      @for (product of products; track product.id) {
+        <app-product [product]="product" (item)="addToCart($event)"></app-product>
+      }
+    }
+  </div>
+  @if (loading) {
+    <app-spinner></app-spinner>
+  }
+</section>

@@ -1,0 +1,60 @@
+<section class="shopping-cart">
+  <h1>Shopping Cart</h1>
+
+  <div class="cart-header">
+    <p>You have <strong>{{cartProducts.length}}</strong> item in your cart </p>
+    <button (click)="clearCart()">Clear Shopping Cart</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (product of cartProducts; track product.item.id) {
+      <tr>
+        <td>
+          <img [src]="product.item.image" alt="product image">
+        </td>
+        <td>{{product.item.title}}</td>
+        <td>{{product.item.price}} L.E</td>
+        <td>
+          <div class="quantity-box">
+            <button (click)="incrementAmount($index)">+</button>
+            <input type="number" (change)="detectChange()" [(ngModel)]="product.quantity" name="amountInput"/>
+            <button (click)="decrementAmount($index)">-</button>
+          </div>
+        </td>
+        <td>{{(product.item.price * product.quantity).toFixed(2)}} L.E</td>
+        <td>
+          <button class="delete-btn" (click)="deleteProduct($index)">Delete</button>
+        </td>
+      </tr>
+      }
+    </tbody>
+
+    <tfoot>
+      <tr>
+        <td></td><td></td><td></td>
+        <td colspan="2" class="total-cell">
+          Total : <strong>{{total.toFixed(2)}}</strong> L.E
+        </td>
+        <td>
+          <button class="order-btn" (click)="addCartProducts()">Order Now</button>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  @if (success) {
+    <div class="alert"><strong>Well done!</strong> Your Order is Successfully Send</div>
+  }
+</section>

@@ -1,0 +1,23 @@
+<section class="product-details">
+  <button (click)="backTo()" >Back To Products Page</button>
+  <div class="container">
+    @if (!loading) {
+      <div class="image">
+        <img [src]="product.image" alt="product-image" />
+      </div>
+      <div class="content">
+        <ul>
+          <li> <strong>title :</strong> {{product.title}} </li>
+          <li> <strong>Category :</strong> {{product.category}} </li>
+          <li> <strong>Description :</strong> {{product.description}} </li>
+          <li> <strong>Rate :</strong> {{product.rating.rate}} </li>
+          <li> <strong>Count :</strong> {{product.rating.count}} </li>
+          <li> <strong>Price :</strong> {{product.price}} LE </li>
+        </ul>
+      </div>
+    }
+  </div>
+  @if (loading) {
+    <app-spinner></app-spinner>
+  }
+</section>

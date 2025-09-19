@@ -1,0 +1,7 @@
+<label>{{title}}:</label>
+<select (change)="detectChanges($event)" >
+  <option value="all" selected>All</option>
+  @for (item of data; track $index) {
+    <option [value]="item"> {{item}} </option>
+  }
+</select>
